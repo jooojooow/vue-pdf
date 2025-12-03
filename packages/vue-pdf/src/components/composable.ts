@@ -33,6 +33,7 @@ export function usePDF(src: PDFSrc | Ref<PDFSrc>,
     onPassword: undefined,
     onError: undefined,
     password: '',
+    wasmUrl: undefined,
   },
 ) {
   const pdf = shallowRef<PDFDocumentLoadingTask>()
@@ -46,7 +47,10 @@ export function usePDF(src: PDFSrc | Ref<PDFSrc>,
     if (pdfDoc.value)
       void pdfDoc.value.destroy()
 
-    const loadingTask = PDFJS.getDocument(source!)
+    const loadingTask = PDFJS.getDocument({
+      url: source?.toString(),
+      wasmUrl: options.wasmUrl
+    })
     if (options.onProgress)
       loadingTask.onProgress = options.onProgress
 

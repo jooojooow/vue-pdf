@@ -98,6 +98,7 @@ export interface PDFOptions {
   onPassword?: OnPasswordCallback
   onError?: OnErrorCallback
   password?: string
+  wasmUrl?: string
 }
 
 export interface PDFInfoMetadata {
